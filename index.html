@@ -1,0 +1,2287 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073f37">
+  <meta name="description" content="KepitingKu - Marketplace jual beli kepiting segar berkualitas.">
+  <title>KepitingKu | Marketplace Kepiting</title>
+
+  <style>
+    :root {
+      --green: #073f37;
+      --dark: #052e29;
+      --light: #e7f2e9;
+      --lime: #c5e58b;
+      --cream: #faf9f3;
+      --white: #fff;
+      --text: #183d36;
+      --muted: #778a83;
+      --border: #e8eee8;
+      --orange: #ee965a;
+      --shadow: 0 15px 40px rgba(5,46,41,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 91%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,249,243,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .logo-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      font-size: 24px;
+    }
+
+    .logo span {
+      color: #84a65e;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      color: #64766d;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .cart-button {
+      background: var(--light);
+      color: var(--green);
+      border: 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--orange);
+      color: white;
+      border: 2px solid var(--cream);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(197,229,139,.2), transparent 30%),
+        linear-gradient(115deg, #073f37, #0d5a49);
+      color: white;
+      padding: 75px 0 90px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 30px;
+      color: var(--lime);
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 23px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(40px, 5vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+    }
+
+    .hero-description {
+      color: #d0e2d9;
+      line-height: 1.8;
+      max-width: 500px;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--dark);
+      padding: 15px 22px;
+      border-radius: 11px;
+      border: 0;
+      font-weight: 800;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
+      padding: 15px 22px;
+      border-radius: 11px;
+      font-weight: 700;
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+      position: relative;
+    }
+
+    .hero-circle {
+      width: 320px;
+      height: 320px;
+      background: linear-gradient(145deg,#e3f0c4,#9bbf79);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 30px 70px rgba(0,0,0,.2);
+      animation: floating 4s ease-in-out infinite;
+    }
+
+    .hero-crab {
+      font-size: 155px;
+      filter: drop-shadow(0 15px 15px rgba(0,0,0,.18));
+    }
+
+    @keyframes floating {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-13px); }
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      padding: 15px 18px;
+      background: white;
+      color: var(--green);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .floating-card small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* BENEFITS */
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 17px;
+      margin-top: -30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .benefit-card {
+      background: white;
+      padding: 21px 15px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .benefit-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--light);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .benefit-card strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .benefit-card small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* SECTION */
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: #82a764;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2,
+    .about-content h2 {
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: clamp(29px,4vw,40px);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    /* SEARCH AND FILTER */
+
+    .product-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .category-list {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .category-btn {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .category-btn.active,
+    .category-btn:hover {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: white;
+      border: 1px solid var(--border);
+      padding: 12px 15px;
+      border-radius: 12px;
+      width: 250px;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      background: transparent;
+      font-size: 12px;
+    }
+
+    /* PRODUCT */
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 23px;
+    }
+
+    .product-card {
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-visual {
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-visual::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.25);
+    }
+
+    .product-emoji {
+      font-size: 110px;
+      z-index: 1;
+      filter: drop-shadow(0 12px 10px rgba(0,0,0,.15));
+      transition: .3s;
+    }
+
+    .product-card:hover .product-emoji {
+      transform: scale(1.1);
+    }
+
+    .visual-bakau { background: linear-gradient(145deg,#d8e8c6,#9eba84); }
+    .visual-soka { background: linear-gradient(145deg,#f9dfbd,#eeb078); }
+    .visual-rajungan { background: linear-gradient(145deg,#cce3e9,#79aeb4); }
+    .visual-premium { background: linear-gradient(145deg,#e5d9bd,#c7ad81); }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      background: white;
+      color: var(--green);
+      border-radius: 20px;
+      padding: 7px 11px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .product-info {
+      padding: 19px;
+    }
+
+    .product-category {
+      color: #83a76c;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .product-info h3 {
+      font-family: Georgia,serif;
+      color: var(--green);
+      font-size: 20px;
+      margin-bottom: 9px;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      min-height: 38px;
+    }
+
+    .rating {
+      margin: 13px 0;
+      color: #d89b3c;
+      font-size: 12px;
+    }
+
+    .product-bottom {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price strong {
+      color: var(--green);
+      font-size: 17px;
+      display: block;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .add-button {
+      background: var(--green);
+      color: white;
+      border: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .add-button:hover {
+      background: #155e4a;
+    }
+
+    .empty-products {
+      grid-column: 1/-1;
+      padding: 50px;
+      background: white;
+      text-align: center;
+      color: var(--muted);
+      border-radius: 15px;
+    }
+
+    /* PROMO */
+
+    .promo {
+      background: var(--light);
+      padding: 35px 0;
+    }
+
+    .promo-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .promo h2 {
+      font-family: Georgia,serif;
+      font-size: 28px;
+      color: var(--green);
+      margin-bottom: 9px;
+    }
+
+    .promo p {
+      color: #607c6e;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .promo-icon {
+      font-size: 70px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-illustration {
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      border-radius: 25px;
+      background: linear-gradient(145deg,#d9e9cb,#a8c48e);
+      font-size: 145px;
+    }
+
+    .about-content h2 {
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 23px;
+    }
+
+    .about-point {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .about-point span {
+      background: var(--light);
+      color: var(--green);
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 55px 0 23px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 45px;
+      padding-bottom: 35px;
+    }
+
+    .footer-brand p {
+      color: #b1c9bd;
+      max-width: 320px;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 15px;
+    }
+
+    .footer-title {
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      color: #b1c9bd;
+      font-size: 12px;
+      line-height: 2.7;
+    }
+
+    .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 22px;
+      text-align: center;
+      font-size: 11px;
+      color: #93afa2;
+    }
+
+    /* CART */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      right: -450px;
+      top: 0;
+      width: min(420px,100%);
+      height: 100vh;
+      background: white;
+      z-index: 210;
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      transition: .3s;
+      box-shadow: -10px 0 40px rgba(0,0,0,.1);
+    }
+
+    .cart-drawer.show {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 17px;
+    }
+
+    .cart-header h2 {
+      color: var(--green);
+      font-family: Georgia,serif;
+    }
+
+    .close-button {
+      width: 37px;
+      height: 37px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--light);
+      color: var(--green);
+      font-size: 20px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 0;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 65px 5px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .cart-empty strong {
+      font-size: 48px;
+      display: block;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding-bottom: 17px;
+      margin-bottom: 17px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-icon {
+      flex-shrink: 0;
+      width: 63px;
+      height: 63px;
+      background: var(--light);
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 33px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-info h4 {
+      font-size: 12px;
+      color: var(--green);
+      margin-bottom: 7px;
+    }
+
+    .cart-item-info p {
+      color: #82a764;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .quantity-control {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 9px;
+    }
+
+    .quantity-control button {
+      border: 1px solid var(--border);
+      background: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 6px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .quantity-control span {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .remove-item {
+      border: 0;
+      background: transparent;
+      color: #d66e60;
+      font-size: 10px;
+      margin-top: 8px;
+    }
+
+    .cart-price {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      text-align: right;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 17px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .total-row strong {
+      font-size: 20px;
+      color: var(--green);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--green);
+      color: white;
+      border: 0;
+      padding: 15px;
+      border-radius: 11px;
+      font-weight: 800;
+    }
+
+    .checkout-btn:hover {
+      background: #155e4a;
+    }
+
+    /* CHECKOUT DIALOG */
+
+    dialog {
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      width: min(500px,92%);
+      max-height: 90vh;
+      margin: auto;
+      box-shadow: 0 20px 70px rgba(0,0,0,.2);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .checkout-content {
+      padding: 25px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .checkout-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .checkout-header h2 {
+      color: var(--green);
+      font-family: Georgia,serif;
+      font-size: 23px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green);
+    }
+
+    .form-group textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .form-note {
+      background: var(--light);
+      padding: 12px;
+      border-radius: 10px;
+      color: #547368;
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
+
+    .summary-box {
+      white-space: pre-wrap;
+      background: #f4f7f2;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      font-size: 12px;
+      line-height: 1.7;
+      max-height: 300px;
+      overflow: auto;
+      color: var(--text);
+      margin-bottom: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .secondary-btn {
+      background: var(--light);
+      color: var(--green);
+      border: 0;
+      border-radius: 10px;
+      padding: 13px;
+      font-weight: 800;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* TOAST */
+
+    .toast {
+      position: fixed;
+      z-index: 500;
+      bottom: 25px;
+      left: 50%;
+      transform: translate(-50%,100px);
+      opacity: 0;
+      background: var(--dark);
+      color: white;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 90%;
+      transition: .3s;
+    }
+
+    .toast.show {
+      transform: translate(-50%,0);
+      opacity: 1;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 310px;
+      }
+
+      .hero-circle {
+        width: 280px;
+        height: 280px;
+      }
+
+      .hero-crab {
+        font-size: 130px;
+      }
+
+      .floating-card {
+        left: 10%;
+      }
+
+      .benefits {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .about-grid {
+        gap: 30px;
+      }
+    }
+
+    @media(max-width:650px) {
+      .navbar {
+        min-height: 67px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .cart-button {
+        padding: 10px 12px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 55px 0 70px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero-circle {
+        width: 230px;
+        height: 230px;
+      }
+
+      .hero-crab {
+        font-size: 105px;
+      }
+
+      .hero-visual {
+        min-height: 250px;
+      }
+
+      .floating-card {
+        left: 0;
+      }
+
+      .benefits {
+        gap: 10px;
+      }
+
+      .benefit-card {
+        padding: 13px 9px;
+        gap: 8px;
+      }
+
+      .benefit-card strong {
+        font-size: 10px;
+      }
+
+      .benefit-card small {
+        font-size: 9px;
+      }
+
+      .benefit-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .product-controls {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-visual {
+        height: 200px;
+      }
+
+      .promo h2 {
+        font-size: 22px;
+      }
+
+      .promo-icon {
+        font-size: 45px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-illustration {
+        min-height: 250px;
+        font-size: 110px;
+      }
+
+      .about-content h2 {
+        font-size: 30px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+
+      .footer-brand {
+        grid-column: 1/-1;
+      }
+
+      .about-points {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="logo">
+        <div class="logo-icon">🦀</div>
+        Kepiting<span>Ku</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+
+      <button class="cart-button" id="openCartButton" type="button">
+        🛒 Keranjang
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div>
+        <div class="hero-label">
+          🌊 SEAFOOD MARKETPLACE TERPERCAYA
+        </div>
+
+        <h1>
+          Kesegaran Laut,<br>
+          Langsung ke <span>Meja Anda.</span>
+        </h1>
+
+        <p class="hero-description">
+          Temukan berbagai pilihan kepiting berkualitas dengan harga
+          terbaik. Dari kepiting bakau hingga kepiting soka premium,
+          semuanya tersedia di KepitingKu.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#produk" class="btn-primary">
+            Belanja Sekarang →
+          </a>
+
+          <a href="#tentang" class="btn-outline">
+            Tentang Kami
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-circle">
+          <div class="hero-crab">🦀</div>
+        </div>
+
+        <div class="floating-card">
+          ✓ Produk Pilihan
+          <small>Segar • Berkualitas • Terpercaya</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- BENEFITS -->
+  <div class="container">
+    <div class="benefits">
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🐟</div>
+        <div>
+          <strong>Produk Pilihan</strong>
+          <small>Beragam jenis kepiting</small>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🚚</div>
+        <div>
+          <strong>Pengiriman</strong>
+          <small>Informasi pengiriman</small>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <div>
+          <strong>Harga Bersaing</strong>
+          <small>Harga transparan</small>
+        </div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <div>
+          <strong>Pelayanan Ramah</strong>
+          <small>Layanan pelanggan</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- PRODUK -->
+  <section class="section" id="produk">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">OUR BEST PRODUCTS</div>
+          <h2>Pilihan Kepiting Terbaik</h2>
+          <p>Pilih produk kepiting favorit Anda dengan mudah.</p>
+        </div>
+      </div>
+
+      <div class="product-controls">
+
+        <div class="category-list">
+
+          <button class="category-btn active"
+            data-category="semua">
+            Semua Produk
+          </button>
+
+          <button class="category-btn"
+            data-category="bakau">
+            Kepiting Bakau
+          </button>
+
+          <button class="category-btn"
+            data-category="soka">
+            Kepiting Soka
+          </button>
+
+          <button class="category-btn"
+            data-category="rajungan">
+            Rajungan
+          </button>
+
+        </div>
+
+        <div class="search-box">
+          🔍
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari produk kepiting..."
+            aria-label="Cari produk"
+          >
+        </div>
+
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+    </div>
+  </section>
+
+
+  <!-- PROMO -->
+  <section class="promo">
+    <div class="container promo-content">
+
+      <div>
+        <div class="eyebrow">KEPITINGKU MARKETPLACE</div>
+        <h2>Hasil Laut Berkualitas untuk Anda!</h2>
+        <p>
+          Nikmati kemudahan memilih produk, mengatur belanja,
+          dan membuat ringkasan pesanan.
+        </p>
+      </div>
+
+      <div class="promo-icon">🦀</div>
+
+    </div>
+  </section>
+
+
+  <!-- TENTANG KAMI -->
+  <section class="section" id="tentang">
+    <div class="container about-grid">
+
+      <div class="about-illustration">
+        🦀
+      </div>
+
+      <div class="about-content">
+
+        <div class="eyebrow">ABOUT KEPITINGKU</div>
+
+        <h2>Menghubungkan Hasil Laut dengan Pelanggan.</h2>
+
+        <p>
+          KepitingKu merupakan platform jual beli kepiting
+          yang memudahkan pelanggan dalam memperoleh berbagai
+          pilihan kepiting sesuai kebutuhan.
+        </p>
+
+        <p>
+          Melalui platform ini, pelanggan dapat melihat katalog,
+          mencari produk, menambahkan barang ke keranjang,
+          dan membuat ringkasan pemesanan secara praktis.
+        </p>
+
+        <div class="about-points">
+          <div class="about-point"><span>✓</span> Produk Beragam</div>
+          <div class="about-point"><span>✓</span> Pemesanan Praktis</div>
+          <div class="about-point"><span>✓</span> Harga Transparan</div>
+          <div class="about-point"><span>✓</span> Keranjang Belanja</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="kontak">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#home" class="logo" style="color:white">
+            🦀 Kepiting<span>Ku</span>
+          </a>
+
+          <p>
+            Marketplace jual beli kepiting yang memberikan
+            kemudahan dalam menemukan dan memesan berbagai
+            produk hasil laut berkualitas.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Navigasi</div>
+          <ul class="footer-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Informasi</div>
+          <ul class="footer-links">
+            <li>🦀 Kepiting Bakau</li>
+            <li>🦀 Kepiting Soka</li>
+            <li>🦀 Rajungan</li>
+            <li>🌊 Seafood Marketplace</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 KepitingKu. All Rights Reserved.
+        <br><br>
+        Fresh Crab, Better Experience.
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+
+  <!-- KERANJANG -->
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    aria-label="Keranjang belanja"
+    aria-hidden="true"
+  >
+
+    <div class="cart-header">
+      <h2>Keranjang Saya 🛒</h2>
+      <button class="close-button" id="closeCartButton"
+        type="button" aria-label="Tutup keranjang">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total Belanja</span>
+        <strong id="cartTotal">Rp0</strong>
+      </div>
+
+      <button
+        type="button"
+        class="checkout-btn"
+        id="checkoutButton"
+      >
+        Lanjutkan Checkout →
+      </button>
+    </div>
+
+  </aside>
+
+
+  <!-- FORM CHECKOUT -->
+  <dialog id="checkoutDialog">
+
+    <div class="checkout-content">
+
+      <div class="checkout-header">
+        <h2>Checkout Pesanan</h2>
+        <button
+          class="close-button"
+          id="closeCheckoutButton"
+          type="button"
+          aria-label="Tutup checkout"
+        >×</button>
+      </div>
+
+      <form id="checkoutForm">
+
+        <div class="form-group">
+          <label for="buyerName">Nama Lengkap *</label>
+          <input
+            type="text"
+            id="buyerName"
+            name="buyerName"
+            placeholder="Masukkan nama lengkap"
+            maxlength="80"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="buyerAddress">Alamat Pengiriman *</label>
+          <textarea
+            id="buyerAddress"
+            name="buyerAddress"
+            placeholder="Masukkan alamat lengkap pengiriman"
+            maxlength="500"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="buyerNote">Catatan Tambahan</label>
+          <textarea
+            id="buyerNote"
+            name="buyerNote"
+            placeholder="Contoh: Kepiting dikirim dalam kondisi hidup (opsional)"
+            maxlength="500"
+          ></textarea>
+        </div>
+
+        <div class="form-note">
+          Pastikan nama dan alamat pengiriman sudah benar.
+          Ringkasan pesanan dapat disalin setelah formulir diisi.
+        </div>
+
+        <button type="submit" class="checkout-btn">
+          Buat Ringkasan Pesanan
+        </button>
+
+      </form>
+
+
+      <!-- RINGKASAN PESANAN -->
+      <div id="orderResult" hidden>
+
+        <h3 style="color:var(--green);margin-bottom:12px;">
+          Ringkasan Pesanan Berhasil Dibuat!
+        </h3>
+
+        <div id="orderSummary" class="summary-box"></div>
+
+        <button
+          type="button"
+          id="copyOrderButton"
+          class="checkout-btn"
+        >
+          📋 Salin Ringkasan Pesanan
+        </button>
+
+        <button
+          type="button"
+          id="backToFormButton"
+          class="secondary-btn"
+        >
+          Kembali ke Formulir
+        </button>
+
+        <p class="form-note">
+          Informasi: Ringkasan ini belum dikirim atau dibayarkan.
+          Salin ringkasan dan teruskan kepada penjual melalui
+          saluran komunikasi yang disepakati.
+        </p>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <script>
+    "use strict";
+
+    // =====================================
+    // DATA PRODUK
+    // =====================================
+
+    const products = [
+      {
+        id: 1,
+        name: "Kepiting Bakau Super",
+        category: "bakau",
+        categoryName: "Kepiting Bakau",
+        price: 95000,
+        unit: "kg",
+        emoji: "🦀",
+        visual: "visual-bakau",
+        badge: "BEST SELLER",
+        description: "Kepiting bakau pilihan dengan ukuran besar dan daging padat."
+      },
+      {
+        id: 2,
+        name: "Kepiting Soka Premium",
+        category: "soka",
+        categoryName: "Kepiting Soka",
+        price: 120000,
+        unit: "kg",
+        emoji: "🦀",
+        visual: "visual-soka",
+        badge: "PREMIUM",
+        description: "Kepiting bercangkang lunak untuk berbagai hidangan."
+      },
+      {
+        id: 3,
+        name: "Rajungan Segar",
+        category: "rajungan",
+        categoryName: "Rajungan",
+        price: 85000,
+        unit: "kg",
+        emoji: "🦀",
+        visual: "visual-rajungan",
+        badge: "FRESH",
+        description: "Rajungan pilihan dengan cita rasa khas hasil laut."
+      },
+      {
+        id: 4,
+        name: "Kepiting Bakau Jumbo",
+        category: "bakau",
+        categoryName: "Kepiting Bakau",
+        price: 135000,
+        unit: "kg",
+        emoji: "🦀",
+        visual: "visual-premium",
+        badge: "JUMBO",
+        description: "Kepiting ukuran jumbo untuk restoran dan keluarga."
+      },
+      {
+        id: 5,
+        name: "Kepiting Soka Fresh",
+        category: "soka",
+        categoryName: "Kepiting Soka",
+        price: 110000,
+        unit: "kg",
+        emoji: "🦀",
+        visual: "visual-soka",
+        badge: "FRESH",
+        description: "Kepiting soka pilihan untuk berbagai olahan makanan."
+      },
+      {
+        id: 6,
+        name: "Rajungan Premium",
+        category: "rajungan",
+        categoryName: "Rajungan",
+        price: 100000,
+        unit: "kg",
+        emoji: "🦀",
+        visual: "visual-rajungan",
+        badge: "PILIHAN",
+        description: "Rajungan berkualitas untuk kebutuhan konsumsi dan usaha."
+      }
+    ];
+
+
+    // =====================================
+    // STATE APLIKASI
+    // =====================================
+
+    let selectedCategory = "semua";
+    let cart = [];
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    const cartDrawer = $("cartDrawer");
+    const overlay = $("overlay");
+    const checkoutDialog = $("checkoutDialog");
+
+
+    // =====================================
+    // PENYIMPANAN KERANJANG
+    // =====================================
+
+    function saveCart() {
+      try {
+        localStorage.setItem(
+          "kepitingku_cart",
+          JSON.stringify(cart)
+        );
+      } catch (error) {
+        showToast("Keranjang tidak dapat disimpan di browser.");
+      }
+    }
+
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem("kepitingku_cart") || "[]"
+        );
+
+        if (!Array.isArray(saved)) {
+          return [];
+        }
+
+        return saved
+          .filter(item => {
+            return (
+              item &&
+              products.some(p => p.id === item.id) &&
+              Number.isInteger(item.quantity) &&
+              item.quantity > 0 &&
+              item.quantity <= 999
+            );
+          })
+          .map(item => ({
+            id: item.id,
+            quantity: item.quantity
+          }));
+
+      } catch (error) {
+        return [];
+      }
+    }
+
+
+    // =====================================
+    // FORMAT HARGA
+    // =====================================
+
+    function formatRupiah(number) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(number);
+    }
+
+
+    // =====================================
+    // RENDER PRODUK
+    // =====================================
+
+    function renderProducts() {
+
+      const grid = $("productGrid");
+      const keyword = $("searchInput").value
+        .trim()
+        .toLowerCase();
+
+      const filtered = products.filter(product => {
+
+        const categoryMatch =
+          selectedCategory === "semua" ||
+          product.category === selectedCategory;
+
+        const searchMatch =
+          product.name.toLowerCase().includes(keyword) ||
+          product.categoryName.toLowerCase().includes(keyword) ||
+          product.description.toLowerCase().includes(keyword);
+
+        return categoryMatch && searchMatch;
+      });
+
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-products">
+            <div style="font-size:45px;">🔍</div>
+            <h3>Produk tidak ditemukan</h3>
+            <p>Coba kata kunci lainnya.</p>
+          </div>
+        `;
+        return;
+      }
+
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card">
+
+          <div class="product-visual ${product.visual}">
+            <div class="product-badge">${product.badge}</div>
+            <div class="product-emoji">${product.emoji}</div>
+          </div>
+
+          <div class="product-info">
+
+            <div class="product-category">
+              ${product.categoryName}
+            </div>
+
+            <h3>${product.name}</h3>
+
+            <p class="product-desc">
+              ${product.description}
+            </p>
+
+            <div class="rating">
+              ★★★★★
+              <span style="color:#999;">Produk pilihan</span>
+            </div>
+
+            <div class="product-bottom">
+
+              <div class="price">
+                <strong>${formatRupiah(product.price)}</strong>
+                <small>Per ${product.unit}</small>
+              </div>
+
+              <button
+                type="button"
+                class="add-button"
+                data-add="${product.id}"
+              >
+                + Keranjang
+              </button>
+
+            </div>
+          </div>
+
+        </article>
+      `).join("");
+    }
+
+
+    // =====================================
+    // FILTER KATEGORI
+    // =====================================
+
+    document.querySelectorAll(".category-btn").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        selectedCategory = button.dataset.category;
+
+        document.querySelectorAll(".category-btn").forEach(btn => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        renderProducts();
+      });
+
+    });
+
+
+    // =====================================
+    // PENCARIAN PRODUK
+    // =====================================
+
+    $("searchInput").addEventListener("input", renderProducts);
+
+
+    // =====================================
+    // TAMBAHKAN PRODUK
+    // =====================================
+
+    $("productGrid").addEventListener("click", event => {
+
+      const button = event.target.closest("[data-add]");
+
+      if (!button) return;
+
+      const productId = Number(button.dataset.add);
+      const product = products.find(p => p.id === productId);
+
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+
+        if (existing.quantity >= 999) {
+          showToast("Jumlah produk sudah mencapai batas.");
+          return;
+        }
+
+        existing.quantity++;
+
+      } else {
+
+        cart.push({
+          id: productId,
+          quantity: 1
+        });
+
+      }
+
+      saveCart();
+      renderCart();
+      showToast(product.name + " berhasil ditambahkan!");
+    });
+
+
+    // =====================================
+    // RENDER KERANJANG
+    // =====================================
+
+    function renderCart() {
+
+      const container = $("cartItems");
+
+      let total = 0;
+      let totalQuantity = 0;
+
+      if (cart.length === 0) {
+
+        container.innerHTML = `
+          <div class="cart-empty">
+            <strong>🛒</strong>
+            Keranjang Anda masih kosong.
+            <br>
+            Yuk, pilih kepiting favorit Anda!
+          </div>
+        `;
+
+      } else {
+
+        container.innerHTML = cart.map(item => {
+
+          const product = products.find(p => p.id === item.id);
+
+          if (!product) return "";
+
+          const subtotal = product.price * item.quantity;
+
+          total += subtotal;
+          totalQuantity += item.quantity;
+
+          return `
+            <div class="cart-item">
+
+              <div class="cart-item-icon">
+                ${product.emoji}
+              </div>
+
+              <div class="cart-item-info">
+
+                <h4>${product.name}</h4>
+
+                <p>${formatRupiah(product.price)} / ${product.unit}</p>
+
+                <div class="quantity-control">
+
+                  <button
+                    type="button"
+                    data-change="-1"
+                    data-id="${product.id}"
+                    aria-label="Kurangi jumlah"
+                  >−</button>
+
+                  <span>${item.quantity}</span>
+
+                  <button
+                    type="button"
+                    data-change="1"
+                    data-id="${product.id}"
+                    aria-label="Tambah jumlah"
+                  >+</button>
+
+                </div>
+
+                <button
+                  type="button"
+                  class="remove-item"
+                  data-remove="${product.id}"
+                >
+                  Hapus produk
+                </button>
+
+              </div>
+
+              <div class="cart-price">
+                ${formatRupiah(subtotal)}
+              </div>
+
+            </div>
+          `;
+
+        }).join("");
+
+      }
+
+      $("cartTotal").textContent = formatRupiah(total);
+      $("cartCount").textContent = totalQuantity;
+    }
+
+
+    // =====================================
+    // UBAH JUMLAH KERANJANG
+    // =====================================
+
+    $("cartItems").addEventListener("click", event => {
+
+      const changeButton = event.target.closest("[data-change]");
+      const removeButton = event.target.closest("[data-remove]");
+
+      if (changeButton) {
+
+        const id = Number(changeButton.dataset.id);
+        const change = Number(changeButton.dataset.change);
+
+        const item = cart.find(i => i.id === id);
+
+        if (!item) return;
+
+        if (change > 0 && item.quantity >= 999) {
+          showToast("Jumlah produk sudah mencapai batas.");
+          return;
+        }
+
+        item.quantity += change;
+
+        if (item.quantity <= 0) {
+          cart = cart.filter(i => i.id !== id);
+        }
+
+        saveCart();
+        renderCart();
+        return;
+      }
+
+      if (removeButton) {
+
+        const id = Number(removeButton.dataset.remove);
+
+        cart = cart.filter(i => i.id !== id);
+
+        saveCart();
+        renderCart();
+
+        showToast("Produk berhasil dihapus.");
+      }
+
+    });
+
+
+    // =====================================
+    // BUKA DAN TUTUP KERANJANG
+    // =====================================
+
+    function openCart() {
+      cartDrawer.classList.add("show");
+      overlay.classList.add("show");
+      cartDrawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+
+    function closeCart() {
+      cartDrawer.classList.remove("show");
+      overlay.classList.remove("show");
+      cartDrawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+
+    $("openCartButton").addEventListener("click", openCart);
+    $("closeCartButton").addEventListener("click", closeCart);
+    overlay.addEventListener("click", closeCart);
+
+
+    // =====================================
+    // CHECKOUT
+    // =====================================
+
+    $("checkoutButton").addEventListener("click", () => {
+
+      if (cart.length === 0) {
+        showToast("Keranjang masih kosong!");
+        return;
+      }
+
+      closeCart();
+
+      $("checkoutForm").hidden = false;
+      $("orderResult").hidden = true;
+
+      if (!checkoutDialog.open) {
+        checkoutDialog.showModal();
+      }
+
+    });
+
+
+    $("closeCheckoutButton").addEventListener("click", () => {
+      checkoutDialog.close();
+    });
+
+
+    // Tutup dialog jika pengguna klik area di luar isi.
+    checkoutDialog.addEventListener("click", event => {
+
+      if (event.target === checkoutDialog) {
+        checkoutDialog.close();
+      }
+
+    });
+
+
+    // =====================================
+    // MEMBUAT RINGKASAN PESANAN
+    // =====================================
+
+    $("checkoutForm").addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      if (cart.length === 0) {
+        showToast("Keranjang kosong. Silakan pilih produk kembali.");
+        checkoutDialog.close();
+        return;
+      }
+
+      if (!event.currentTarget.reportValidity()) {
+        return;
+      }
+
+      const name = $("buyerName").value.trim();
+      const address = $("buyerAddress").value.trim();
+      const note = $("buyerNote").value.trim();
+
+      if (!name || !address) {
+        showToast("Lengkapi data pembeli terlebih dahulu.");
+        return;
+      }
+
+      let total = 0;
+
+      let summary =
+        "KEPITINGKU - RINGKASAN PESANAN\n" +
+        "================================\n\n" +
+        "Nama: " + name + "\n" +
+        "Alamat: " + address + "\n";
+
+      if (note) {
+        summary += "Catatan: " + note + "\n";
+      }
+
+      summary += "\nDAFTAR PRODUK:\n";
+
+      cart.forEach((item, index) => {
+
+        const product = products.find(p => p.id === item.id);
+
+        if (!product) return;
+
+        const subtotal = product.price * item.quantity;
+
+        total += subtotal;
+
+        summary +=
+          "\n" + (index + 1) + ". " + product.name + "\n" +
+          "   Jumlah: " + item.quantity + " " + product.unit + "\n" +
+          "   Harga: " + formatRupiah(product.price) + "\n" +
+          "   Subtotal: " + formatRupiah(subtotal) + "\n";
+
+      });
+
+      summary +=
+        "\n================================\n" +
+        "TOTAL BELANJA: " + formatRupiah(total) + "\n" +
+        "================================\n\n" +
+        "Catatan: Ongkos kirim belum termasuk.\n" +
+        "Pesanan belum dikirim atau dibayar.";
+
+      $("orderSummary").textContent = summary;
+
+      $("checkoutForm").hidden = true;
+      $("orderResult").hidden = false;
+
+      showToast("Ringkasan pesanan berhasil dibuat.");
+    });
+
+
+    // =====================================
+    // SALIN RINGKASAN
+    // =====================================
+
+    async function copyOrderSummary() {
+
+      const text = $("orderSummary").textContent;
+
+      if (!text.trim()) {
+        showToast("Ringkasan pesanan belum tersedia.");
+        return;
+      }
+
+      try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+          await navigator.clipboard.writeText(text);
+
+        } else {
+
+          const temporary = document.createElement("textarea");
+
+          temporary.value = text;
+          temporary.setAttribute("readonly", "");
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+
+          document.body.appendChild(temporary);
+
+          temporary.select();
+
+          const copied = document.execCommand("copy");
+
+          temporary.remove();
+
+          if (!copied) {
+            throw new Error("Salin otomatis tidak tersedia.");
+          }
+
+        }
+
+        showToast("Ringkasan pesanan berhasil disalin!");
+
+      } catch (error) {
+        showToast("Gagal menyalin. Silakan salin teks secara manual.");
+      }
+
+    }
+
+
+    $("copyOrderButton").addEventListener(
+      "click",
+      copyOrderSummary
+    );
+
+
+    // =====================================
+    // KEMBALI KE FORMULIR
+    // =====================================
+
+    $("backToFormButton").addEventListener("click", () => {
+
+      $("orderResult").hidden = true;
+      $("checkoutForm").hidden = false;
+
+    });
+
+
+    // =====================================
+    // NOTIFIKASI
+    // =====================================
+
+    function showToast(message) {
+
+      const toast = $("toast");
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+
+    // =====================================
+    // KEYBOARD ESCAPE
+    // =====================================
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+        closeCart();
+      }
+
+    });
+
+
+    // =====================================
+    // INISIALISASI
+    // =====================================
+
+    cart = loadCart();
+
+    renderProducts();
+    renderCart();
+
+  </script>
+
+</body>
+</html>
